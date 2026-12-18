@@ -1,5 +1,9 @@
 # Canais de Vendas SaaS
 
+> [!NOTE]
+> **Este repositório guarda o protótipo original, em HTML e JavaScript puro, e não é mais atualizado.**
+> A versão atual do produto está em **[saas-sales-channels](https://github.com/RicardoGaspar2509/saas-sales-channels)** (React + TanStack Start, conectado ao Lovable). Continue por lá.
+
 Área de membros para quem vende sistemas (SaaS) e quer lançar com os canais de venda certos. A pessoa faz login, responde um quiz de diagnóstico e recebe um playbook (A, B ou C) organizado em 27 módulos, um por canal de venda. Cada módulo tem texto, uma aula e um e-book para baixar.
 
 Baseado nos 19 canais do livro *Tração* (Gabriel Weinberg e Justin Mares) e atualizado para o mercado atual de SaaS.
