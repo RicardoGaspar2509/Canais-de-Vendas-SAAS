@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tração SaaS · Playbook de canais de venda</title>
+<meta name="claude:search" content="Área de membros com login, um quiz de diagnóstico de 10 perguntas e um playbook de canais de venda para lançar sistemas SaaS. O playbook (A venda direta, B híbrida ou C consultiva) é organizado em 27 módulos por fase, cada um com texto e espaço para aula em vídeo. Aulas e e-books por módulo. Visual limpo em tons de azul-marinho e âmbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14213d;--muted:#5b6478;--bg:#f6f4ef;--card:#fff;--line:#e4e0d6;--accent:#f2a900;--accent-d:#c98a00;--navy:#14213d;--ok:#1f8a5b;--agora:#1f8a5b;--depois:#2f6fdb;--opcional:#9a9a9a;--ignorar:#d4574a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:.2em 0 .5em;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:1.8em 0 .5em;font-weight:700}
+h3{margin:0 0 .4em;font-size:1.05rem}
+h4{margin:1.2em 0 .3em;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+p{margin:.4em 0}
+.muted{color:var(--muted)}.pequeno{font-size:.86rem}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
+.logo::before{content:"";display:inline-block;width:.7em;height:.7em;background:var(--accent);border-radius:50%;margin-right:.45em}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.btn{background:var(--navy);color:#fff;border:0;padding:.85em 1.4em;border-radius:10px;font-weight:700;margin-top:.8em}
+.btn:hover{background:#0c1530}.btn.peq{padding:.5em .9em;margin:0}
+.btn.feito{background:var(--ok)}
+.link{background:none;border:0;color:var(--muted);padding:.4em 0;text-align:left;text-decoration:underline;font-size:.9rem}
+input,select{width:100%;padding:.8em .9em;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+select{width:auto;margin-left:.4em}
+label{display:block;font-size:.85rem;font-weight:600;margin:1em 0 .3em}
+.erro{color:#b3261e;font-size:.9rem;font-weight:600}
+.prog{height:8px;background:#e9e5da;border-radius:99px;overflow:hidden}.prog>div{height:100%;background:var(--accent);transition:width .3s}
+
+/* login */
+.auth{min-height:100vh;display:grid;place-items:center;padding:1.2rem}
+.auth-card{background:var(--card);width:100%;max-width:420px;padding:2rem;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 40px rgba(20,33,61,.08)}
+.auth-card h1{font-size:1.5rem;margin-top:1em}
+.demo{margin-top:1.4em;padding:.8em;background:#fff8e3;border-radius:10px;font-size:.82rem;text-align:center}
+
+/* quiz */
+.quiz{min-height:100vh;padding:0 1.2rem 2rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;max-width:680px;margin:0 auto}
+.quiz-card{max-width:680px;margin:1rem auto;background:var(--card);padding:2rem;border-radius:18px;border:1px solid var(--line)}
+.quiz-card h2{font-size:1.5rem;margin:.2em 0 1em;line-height:1.25}
+.opcoes{display:grid;gap:.6rem}
+.opcao{text-align:left;padding:1em 1.1em;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:500}
+.opcao:hover{border-color:var(--accent);background:#fffaf0}.opcao.sel{border-color:var(--accent);background:#fff3cf}
+.grande{font-size:1.1rem}.voltar{margin-top:1.4em}
+
+/* playbook */
+.shell{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#dfe5f3;padding:1.2rem;overflow-y:auto;height:100vh;position:sticky;top:0}
+.side .logo{color:#fff;margin-bottom:1rem}
+.side h4{color:#8fa0c4}
+.mod{display:flex;gap:.6em;align-items:flex-start;width:100%;background:none;border:0;color:#dfe5f3;text-align:left;padding:.5em .6em;border-radius:8px;font-size:.88rem}
+.mod:hover{background:rgba(255,255,255,.07)}.mod.ativo{background:rgba(242,169,0,.18);color:#fff}
+.mod.feito .mn{opacity:.6}.mod .ck{margin-left:auto;color:#6fe3a8;font-weight:700}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;flex:none;margin-top:.5em;background:var(--opcional)}
+.dot.agora{background:var(--agora)}.dot.depois{background:var(--depois)}.dot.ignorar{background:var(--ignorar)}
+.legenda{display:flex;flex-wrap:wrap;gap:.8em;font-size:.75rem;margin:1.2em 0;color:#8fa0c4}.legenda .dot{margin:0 .35em 0 0}
+.side .link{color:#8fa0c4;display:block}
+.main{padding:2rem clamp(1rem,4vw,3.5rem) 4rem;max-width:960px;width:100%}
+.mobile{display:none}
+.barra{display:flex;gap:1em;align-items:center;margin-bottom:1.4rem}.barra .prog{flex:1}
+.selo{color:var(--accent-d);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:0}
+.hero{background:var(--card);border:1px solid var(--line);padding:1.6rem;border-radius:18px}
+.dest{background:linear-gradient(transparent 62%,#ffd878 62%)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.card-canal,.card-plano{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem;text-align:left;display:flex;flex-direction:column;gap:.4rem}
+.card-canal:hover{border-color:var(--accent)}
+.num{width:1.8em;height:1.8em;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-weight:800}
+.card-plano ul,.caixa ul{margin:.3em 0;padding-left:1.1em}.card-plano li,.caixa li{margin:.35em 0}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.chip{border:1px solid var(--line);background:#fff3cf;border-radius:99px;padding:.4em .9em;font-size:.85rem}.chip.cinza{background:#f1efe9}
+.chip:hover{border-color:var(--accent)}
+.cta{background:var(--navy);color:#fff;border-radius:18px;padding:1.6rem;margin-top:2.2rem}.cta h2{margin-top:0}.cta .btn{background:var(--accent);color:var(--ink)}.cta .muted{color:#aab6d3}
+.no-modelo{border-left:5px solid var(--opcional);background:var(--card);border-radius:10px;padding:1rem 1.2rem;margin:1rem 0}
+.no-modelo.agora{border-color:var(--agora)}.no-modelo.depois{border-color:var(--depois)}.no-modelo.ignorar{border-color:var(--ignorar)}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--opcional);border-radius:99px;padding:.2em .8em}
+.tag.agora{background:var(--agora)}.tag.depois{background:var(--depois)}.tag.ignorar{background:var(--ignorar)}
+.aula{display:flex;align-items:center;gap:1rem;background:var(--navy);color:#fff;border-radius:14px;padding:1.2rem;text-decoration:none}
+.aula.vazia{background:#ebe7dc;color:var(--ink);border:2px dashed #cfc9b8}
+.materiais{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.aula.ebook{background:#fff;color:var(--ink);border:2px solid var(--navy)}
+.play{width:3rem;height:3rem;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;flex:none}
+.aula .muted{color:inherit;opacity:.7}
+.passos{padding-left:1.3em}.passos li{margin:.6em 0}
+.rodape-mod{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1rem}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:1rem}.nav .link:last-child{text-align:right}
+
+@media(max-width:860px){
+ .shell{grid-template-columns:1fr}
+ .side{position:fixed;inset:0 20% 0 0;z-index:20;height:100vh;transform:translateX(-105%);transition:transform .25s;max-width:340px;box-shadow:0 0 40px rgba(0,0,0,.3)}
+ .side.aberta{transform:none}
+ .mobile{display:flex;max-width:none;padding:0 0 1rem}
+ .quiz-card{padding:1.3rem}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
